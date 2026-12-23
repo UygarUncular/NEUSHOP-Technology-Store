@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - NEUSHOP Technology Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <!-- Styles and script for Group Member 4's pages -->
+    <link rel="stylesheet" type="text/css" href="member4.css">
+    <script src="script.js"></script>
+    <script src="member4.js" defer></script>
+</head>
+<body>
+
+    <div class="store-name">
+        <h1>NEUSHOP Technology Store</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="new-products.html">New Products</a>
+        <a href="best-sellers.html">Best Sellers</a>
+        <a href="all-products.html">All Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <div class="m4-container m4-wide">
+        <h1>Checkout</h1>
+
+        <!-- Info notice (e.g. empty cart -> sample items) filled in by member4.js -->
+        <div id="checkoutNotice" class="m4-message" hidden></div>
+
+        <!-- Shown after the order is placed -->
+        <div id="orderConfirmation" class="m4-card" hidden>
+            <h2>Thank you for your order!</h2>
+            <p>Your order number is <strong id="orderId"></strong>.</p>
+            <p>This is a demonstration shop, so no payment was taken and nothing will be shipped.</p>
+            <a href="order-history.html" class="m4-btn">View Order History</a>
+            <a href="index.html" class="m4-btn m4-secondary">Back to Home</a>
+        </div>
+
+        <!-- Two columns: details form on the left, summary on the right -->
+        <div id="checkoutLayout" class="m4-checkout">
+
+            <form id="checkoutForm" class="m4-checkout-form" novalidate>
+                <div id="checkoutMessage" class="m4-message" hidden></div>
+
+                <!-- Step 1: contact and delivery details -->
+                <div class="m4-card">
+                    <h2>1. Delivery Details</h2>
+
+                    <div class="m4-group">
+                        <label for="coName">Full name</label>
+                        <input type="text" id="coName" name="name" autocomplete="name">
+                    </div>
+
+                    <div class="m4-row">
+                        <div class="m4-group">
+                            <label for="coEmail">E-mail address</label>
+                            <input type="email" id="coEmail" name="email" autocomplete="email">
+                        </div>
+                        <div class="m4-group">
+                            <label for="coPhone">Phone number</label>
+                            <input type="tel" id="coPhone" name="phone" autocomplete="tel">
+                        </div>
+                    </div>
+
+                    <div class="m4-group">
+                        <label for="coAddress">Address</label>
+                        <textarea id="coAddress" name="address" rows="2" autocomplete="street-address"></textarea>
+                    </div>
+
+                    <div class="m4-group">
+                        <label for="coCity">City</label>
+                        <input type="text" id="coCity" name="city" autocomplete="address-level2">
+                    </div>
+                </div>
+
+                <!-- Step 2: shipping method (changes the total) -->
+                <div class="m4-card">
+                    <h2>2. Shipping Method</h2>
+
+                    <div class="m4-check">
+                        <input type="radio" id="shipStandard" name="shipping" value="standard" checked>
+                        <label for="shipStandard">Standard delivery (2-4 working days) - €10</label>
+                    </div>
+                    <div class="m4-check">
+                        <input type="radio" id="shipExpress" name="shipping" value="express">
+                        <label for="shipExpress">Express delivery (1 working days) - €20</label>
+                    </div>
+                </div>
+
+                <!-- Step 3: payment -->
+                <div class="m4-card">
+                    <h2>3. Payment</h2>
+
+                    <div class="m4-group">
+                        <label for="paymentMethod">Payment method</label>
+                        <select id="paymentMethod" name="payment">
+                            <option value="card">Credit / debit card</option>
+                            <option value="cod">Cash on delivery</option>
+                        </select>
+                    </div>
+
+                    <!-- Card fields: hidden when "Cash on delivery" is chosen -->
+                    <div id="cardFields">
+                        <div class="m4-group">
+                            <label for="cardName">Name on card</label>
+                            <input type="text" id="cardName" name="cardName" autocomplete="cc-name">
+                        </div>
+
+                        <div class="m4-group">
+                            <label for="cardNumber">Card number</label>
+                            <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="1234 5678 9012 3456">
+                        </div>
+
+                        <div class="m4-row">
+                            <div class="m4-group">
+                                <label for="cardExpiry">Expiry (MM/YY)</label>
+                                <input type="text" id="cardExpiry" name="cardExpiry" autocomplete="cc-exp" maxlength="5" placeholder="08/28">
+                            </div>
+                            <div class="m4-group">
+                                <label for="cardCvv">Security code (CVV)</label>
+                                <input type="password" id="cardCvv" name="cardCvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4">
+                            </div>
+                        </div>
+                        <span class="m4-hint">Demonstration only - do not enter a real card number.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="m4-btn m4-full">Place Order</button>
+            </form>
+
+            <!-- Order summary: list and totals are drawn by member4.js -->
+            <div class="m4-summary m4-card">
+                <h2>Order Summary</h2>
+                <ul id="summaryItems"></ul>
+
+                <div class="m4-total-line"><span>Subtotal</span><span id="summarySubtotal"></span></div>
+                <div class="m4-total-line"><span>Shipping</span><span id="summaryShipping"></span></div>
+                <div class="m4-total-line m4-grand"><span>Total</span><span id="summaryTotal"></span></div>
+
+                <p class="m4-links"><a href="cart.html">Edit cart</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><a href="about.html">About Us</a> | <a href="contact.html">Contact</a> | <a href="faq.html">Frequently Asked Questions</a> | <a href="shipping.html">Shipping and Delivery</a> | <a href="returns.html">Return and Refund Policy</a></p>
+        <p><a href="new-products.html">New Products</a> | <a href="best-sellers.html">Best Sellers</a> | <a href="register.html">Registration</a> | <a href="account.html">Account</a></p>
+        <p>NEUSHOP Technology Store - Student project / Demonstration only</p>
+        <a href="about.html#references">References</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation - NEUSHOP Technology Store</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="script.js"></script>
+    <style>
+        .page-box { background-color: white; margin: 20px auto; padding: 20px 30px; max-width: 900px; border-radius: 5px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); }
+        .page-box h2 { color: #152943; text-align: left; border-bottom: 3px solid #ff9800; padding-bottom: 6px; }
+        .page-box p, .page-box li { text-align: left; color: #555; line-height: 1.6; }
+        .page-box table { width: 100%; border-collapse: collapse; margin: 10px 0 20px 0; }
+        .page-box th { background-color: #152943; color: white; padding: 10px; text-align: left; }
+        .page-box td { padding: 10px; border-bottom: 1px solid #ddd; color: #555; }
+        .page-box tr:nth-child(even) td { background-color: #f6f8fb; }
+        .intro { text-align: center !important; font-size: 18px; }
+        .note { background-color: #e0e9f4; border-left: 5px solid #152943; padding: 10px 15px; border-radius: 5px; }
+        .form-row { margin: 12px 0; }
+        .form-row label { display: block; font-weight: bold; color: #152943; margin-bottom: 4px; }
+        .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 10px; border: 1px solid #aaa; border-radius: 5px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 15px; }
+        .page-box button, .btn { background-color: #152943; color: white; border: none; border-radius: 5px; padding: 12px 25px; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; margin: 10px 5px 10px 0; }
+        .page-box button:hover, .btn:hover { background-color: #ff9800; }
+        .msg { font-weight: bold; }
+        .msg-ok { color: green; }
+        .msg-error { color: red; }
+        .values .card { width: 21%; }
+        .values .card h3 { color: #152943; }
+        .faq-question { background-color: #e0e9f4; color: #152943; font-weight: bold; padding: 12px 15px; margin-top: 8px; border-radius: 5px; cursor: pointer; text-align: left; }
+        .faq-question:hover { background-color: #ff9800; color: white; }
+        .faq-answer { display: none; padding: 5px 15px 10px 15px; border-left: 4px solid #ff9800; }
+        .success-banner { background-color: #e6f4ea; border: 2px solid green; border-radius: 5px; padding: 15px; text-align: center; }
+        .success-banner h2 { color: green; text-align: center; border: none; margin: 5px; }
+        .total-row td { font-weight: bold; color: #152943; font-size: 18px; }
+        .right { text-align: right !important; }
+    </style>
+</head>
+<body>
+
+    <div class="store-name">
+        <h1>NEUSHOP Technology Store</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="new-products.html">New Products</a>
+        <a href="best-sellers.html">Best Sellers</a>
+        <a href="all-products.html">All Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <h1>Order Confirmation</h1>
+    <p id="order-error" hidden>
+    Order not found. Please check your order history.
+    </p>
+
+    <div id="order-details" hidden>
+    <div class="success-banner">
+        <h2>Thank You for Your Order!</h2>
+        <p style="text-align:center;">Your order has been received and is being prepared.</p>
+    </div>
+
+    <div class="page-box">
+        <h2>Order Details</h2>
+        <table>
+            <tr><td><b>Order number</b></td><td id="order-number"></td></tr>
+            <tr><td><b>Order date</b></td><td id="order-date"></td></tr>
+            <tr><td><b>Estimated delivery</b></td><td id="delivery-date"></td></tr>
+            <tr><td><b>Delivery method</b></td><td id="delivery-method"></td></tr>
+            <tr><td><b>Payment method</b></td><td id="payment-method"></td></tr>
+        </table>
+
+        <h2>Your Items</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th class="right">Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody id="order-items">
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="right">Items total</td>
+                        <td class="right" id="items-total"></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3" class="right">Delivery</td>
+                        <td class="right" id="delivery-cost"></td>
+                    </tr>
+
+                    <tr class="total-row">
+                        <td colspan="3" class="right">Total</td>
+                        <td class="right" id="order-total"></td>
+                    </tr>
+                </tfoot>
+            </table>
+
+            <p class="note">
+                This website is for educational purposes only.
+                No real payment has been made.
+            </p>
+        <h2>What Happens Next?</h2>
+        <ol>
+            <li>We prepare and pack your order.</li>
+            <li>Your package is given to the courier.</li>
+            <li>Your order arrives at your address.</li>
+        </ol>
+        <p>Delivery questions? See <a href="shipping.html">Shipping and Delivery</a>. Need to send something back? See the <a href="returns.html">Return and Refund Policy</a>.</p>
+
+        <div style="text-align:center;">
+            <a class="btn" href="order-history.html">View My Orders</a>
+            <a class="btn" href="index.html">Continue Shopping</a>
+        </div>
+    </div>
+    </div>
+
+    <div class="footer">
+        <p><a href="about.html">About Us</a> | <a href="contact.html">Contact</a> | <a href="faq.html">Frequently Asked Questions</a> | <a href="shipping.html">Shipping and Delivery</a> | <a href="returns.html">Return and Refund Policy</a></p>
+        <p><a href="new-products.html">New Products</a> | <a href="best-sellers.html">Best Sellers</a> | <a href="register.html">Registration</a> | <a href="account.html">Account</a></p>
+        <p>NEUSHOP Technology Store - Student project / Demonstration only</p>
+        <a href="about.html#references">References</a>
+    </div>
+   <script src="member4.js"></script>
+
+<script>
+function showOrder() {
+    var id = window.location.hash.slice(1);
+    var orders = readStorage(STORAGE.ORDERS, []);
+    var order = null;
+
+    for (var i = 0; i < orders.length; i++) {
+        if (orders[i].id === id) {
+            order = orders[i];
+            break;
+        }
+    }
+
+    if (!order || order.shippingCost == null ||
+        order.subtotal == null) {
+        byId("order-error").hidden = false;
+        return;
+    }
+
+    byId("order-number").textContent = order.id;
+    byId("order-date").textContent = order.date;
+
+    if (order.shipping == "express") {
+        byId("delivery-method").textContent = "Express Delivery";
+        byId("delivery-date").textContent = "1 working day";
+    } else {
+        byId("delivery-method").textContent = "Standard Delivery";
+        byId("delivery-date").textContent = "2-4 working days";
+    }
+
+    if (order.payment == "cod") {
+        byId("payment-method").textContent = "Cash on delivery";
+    } else {
+        byId("payment-method").textContent = "Credit / debit card";
+    }
+
+    for (var j = 0; j < order.items.length; j++) {
+        var item = order.items[j];
+        var row = makeEl("tr");
+
+        row.appendChild(makeEl("td", item.name));
+        row.appendChild(makeEl("td", money(item.price)));
+        row.appendChild(makeEl("td", item.qty));
+        row.appendChild(makeEl("td",
+            money(item.price * item.qty), "right"));
+
+        byId("order-items").appendChild(row);
+    }
+
+    byId("items-total").textContent = money(order.subtotal);
+    byId("delivery-cost").textContent = money(order.shippingCost);
+    byId("order-total").textContent = money(order.total);
+
+    byId("order-details").hidden = false;
+}
+
+showOrder();
+</script>
+</body>
+</html>

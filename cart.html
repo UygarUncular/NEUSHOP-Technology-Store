@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Shopping Cart - NEUSHOP Technology Store</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="member3.css">
+    <script src="script.js"></script>
+    <script src="member3.js" defer></script>
+</head>
+<body class="member3-page">
+
+    <div class="store-name">
+        <h1>NEUSHOP Technology Store</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="new-products.html">New Products</a>
+        <a href="best-sellers.html">Best Sellers</a>
+        <a href="all-products.html">All Products</a>
+        <a href="cart.html" class="active">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <main id="main">
+        <header class="page-hero"><div class="page-shell"><h1>Shopping Cart</h1><p>Review your items and update quantities before checkout.</p></div></header>
+        <div class="page-shell cart-layout">
+            <section class="cart-panel" aria-label="Cart items" data-cart-items></section>
+            <aside class="cart-summary" aria-labelledby="order-summary">
+                <h2 id="order-summary">Order summary</h2>
+                <div class="summary-line"><span>Subtotal</span><strong data-subtotal></strong></div>
+                <div class="summary-line"><span>Standard delivery</span><strong data-shipping></strong></div>
+                <div class="summary-line total"><span>Total</span><strong data-total></strong></div>
+                <a class="m3-button primary" data-checkout aria-disabled="true">Proceed to checkout</a>
+                <p class="shipping-note">Free standard delivery on orders of €500 or more.</p>
+            </aside>
+        </div>
+    </main>
+
+    <div class="footer">
+        <p><a href="about.html">About Us</a> | <a href="contact.html">Contact</a> | <a href="faq.html">Frequently Asked Questions</a> | <a href="shipping.html">Shipping and Delivery</a> | <a href="returns.html">Return and Refund Policy</a></p>
+        <p><a href="new-products.html">New Products</a> | <a href="best-sellers.html">Best Sellers</a> | <a href="register.html">Registration</a> | <a href="account.html">Account</a></p>
+        <p>NEUSHOP Technology Store - Student project / Demonstration only</p>
+        <a href="about.html#references">References</a>
+    </div>
+</body>
+</html>

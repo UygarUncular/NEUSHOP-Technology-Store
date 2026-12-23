@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact - NEUSHOP Technology Store</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="script.js"></script>
+    <style>
+        .page-box { background-color: white; margin: 20px auto; padding: 20px 30px; max-width: 900px; border-radius: 5px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); }
+        .page-box h2 { color: #152943; text-align: left; border-bottom: 3px solid #ff9800; padding-bottom: 6px; }
+        .page-box p, .page-box li { text-align: left; color: #555; line-height: 1.6; }
+        .page-box table { width: 100%; border-collapse: collapse; margin: 10px 0 20px 0; }
+        .page-box th { background-color: #152943; color: white; padding: 10px; text-align: left; }
+        .page-box td { padding: 10px; border-bottom: 1px solid #ddd; color: #555; }
+        .page-box tr:nth-child(even) td { background-color: #f6f8fb; }
+        .intro { text-align: center !important; font-size: 18px; }
+        .note { background-color: #e0e9f4; border-left: 5px solid #152943; padding: 10px 15px; border-radius: 5px; }
+        .form-row { margin: 12px 0; }
+        .form-row label { display: block; font-weight: bold; color: #152943; margin-bottom: 4px; }
+        .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 10px; border: 1px solid #aaa; border-radius: 5px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 15px; }
+        .page-box button, .btn { background-color: #152943; color: white; border: none; border-radius: 5px; padding: 12px 25px; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; margin: 10px 5px 10px 0; }
+        .page-box button:hover, .btn:hover { background-color: #ff9800; }
+        .msg { font-weight: bold; }
+        .msg-ok { color: green; }
+        .msg-error { color: red; }
+        .values .card { width: 21%; }
+        .values .card h3 { color: #152943; }
+        .faq-question { background-color: #e0e9f4; color: #152943; font-weight: bold; padding: 12px 15px; margin-top: 8px; border-radius: 5px; cursor: pointer; text-align: left; }
+        .faq-question:hover { background-color: #ff9800; color: white; }
+        .faq-answer { display: none; padding: 5px 15px 10px 15px; border-left: 4px solid #ff9800; }
+        .success-banner { background-color: #e6f4ea; border: 2px solid green; border-radius: 5px; padding: 15px; text-align: center; }
+        .success-banner h2 { color: green; text-align: center; border: none; margin: 5px; }
+        .total-row td { font-weight: bold; color: #152943; font-size: 18px; }
+        .right { text-align: right !important; }
+    </style>
+</head>
+<body>
+
+    <div class="store-name">
+        <h1>NEUSHOP Technology Store</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="new-products.html">New Products</a>
+        <a href="best-sellers.html">Best Sellers</a>
+        <a href="all-products.html">All Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <h1>Contact</h1>
+    <p class="intro">Have a question about a product or an order? We would love to help.</p>
+
+    <div class="page-box">
+        <h2>Contact Information</h2>
+        <table>
+            <tr><th>Type</th><th>Details</th></tr>
+            <tr><td>Address</td><td>NEUSHOP Technology Store, Example Street 1, Nicosia, Northern Cyprus</td></tr>
+            <tr><td>Phone</td><td>+90 392 000 00 00</td></tr>
+            <tr><td>Email</td><td>support@neushop.example</td></tr>
+            <tr><td>Working hours</td><td>Monday - Friday: 09:00 - 18:00<br>Saturday: 10:00 - 16:00<br>Sunday: Closed</td></tr>
+        </table>
+        <p class="note">Contact details are illustrative because this is a student project.</p>
+    </div>
+
+    <div class="page-box">
+        <h2>Send Us a Message</h2>
+        <p>Fill in the form below. All fields are required.</p>
+
+        <div class="form-row">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Your full name">
+        </div>
+        <div class="form-row">
+            <label for="email">Email Address</label>
+            <input type="text" id="email" placeholder="example@email.com">
+        </div>
+        <div class="form-row">
+            <label for="subject">Subject</label>
+            <select id="subject">
+                <option value="">-- Choose a subject --</option>
+                <option>Product question</option>
+                <option>Order status</option>
+                <option>Shipping and delivery</option>
+                <option>Return and refund</option>
+                <option>Other</option>
+            </select>
+        </div>
+        <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" rows="6" placeholder="Write your message here (at least 10 characters)"></textarea>
+        </div>
+
+        <button onclick="sendMessage()">Send Message</button>
+        <button onclick="clearForm()">Clear</button>
+        <p id="form-message" class="msg"></p>
+    </div>
+
+
+    <div class="footer">
+        <p><a href="about.html">About Us</a> | <a href="contact.html">Contact</a> | <a href="faq.html">Frequently Asked Questions</a> | <a href="shipping.html">Shipping and Delivery</a> | <a href="returns.html">Return and Refund Policy</a></p>
+        <p><a href="new-products.html">New Products</a> | <a href="best-sellers.html">Best Sellers</a> | <a href="register.html">Registration</a> | <a href="account.html">Account</a></p>
+        <p>NEUSHOP Technology Store - Student project / Demonstration only</p>
+        <a href="about.html#references">References</a>
+    </div>
+    <script>
+function showFormMessage(text, ok) {
+    let box = document.getElementById("form-message");
+    box.innerHTML = text;
+    if (ok == true) {
+        box.className = "msg msg-ok";
+    } else {
+        box.className = "msg msg-error";
+    }
+}
+
+function sendMessage() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("message").value;
+
+    if (name.trim() == "") {
+        showFormMessage("Please enter your name.", false);
+        return;
+    }
+    if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+        showFormMessage("Please enter a valid email address.", false);
+        return;
+    }
+    if (subject == "") {
+        showFormMessage("Please choose a subject.", false);
+        return;
+    }
+    if (message.trim().length < 10) {
+        showFormMessage("Your message must be at least 10 characters long.", false);
+        return;
+    }
+
+    showFormMessage("Thank you, " + name.trim() + "! Your message was sent. We will reply to " + email + " within 1-2 working days.", true);
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("subject").value = "";
+    document.getElementById("message").value = "";
+}
+
+function clearForm() {
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("subject").value = "";
+    document.getElementById("message").value = "";
+    document.getElementById("form-message").innerHTML = "";
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Return and Refund Policy - NEUSHOP Technology Store</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="script.js"></script>
+    <style>
+        .page-box { background-color: white; margin: 20px auto; padding: 20px 30px; max-width: 900px; border-radius: 5px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); }
+        .page-box h2 { color: #152943; text-align: left; border-bottom: 3px solid #ff9800; padding-bottom: 6px; }
+        .page-box p, .page-box li { text-align: left; color: #555; line-height: 1.6; }
+        .page-box table { width: 100%; border-collapse: collapse; margin: 10px 0 20px 0; }
+        .page-box th { background-color: #152943; color: white; padding: 10px; text-align: left; }
+        .page-box td { padding: 10px; border-bottom: 1px solid #ddd; color: #555; }
+        .page-box tr:nth-child(even) td { background-color: #f6f8fb; }
+        .intro { text-align: center !important; font-size: 18px; }
+        .note { background-color: #e0e9f4; border-left: 5px solid #152943; padding: 10px 15px; border-radius: 5px; }
+        .form-row { margin: 12px 0; }
+        .form-row label { display: block; font-weight: bold; color: #152943; margin-bottom: 4px; }
+        .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 10px; border: 1px solid #aaa; border-radius: 5px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 15px; }
+        .page-box button, .btn { background-color: #152943; color: white; border: none; border-radius: 5px; padding: 12px 25px; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; margin: 10px 5px 10px 0; }
+        .page-box button:hover, .btn:hover { background-color: #ff9800; }
+        .msg { font-weight: bold; }
+        .msg-ok { color: green; }
+        .msg-error { color: red; }
+        .values .card { width: 21%; }
+        .values .card h3 { color: #152943; }
+        .faq-question { background-color: #e0e9f4; color: #152943; font-weight: bold; padding: 12px 15px; margin-top: 8px; border-radius: 5px; cursor: pointer; text-align: left; }
+        .faq-question:hover { background-color: #ff9800; color: white; }
+        .faq-answer { display: none; padding: 5px 15px 10px 15px; border-left: 4px solid #ff9800; }
+        .success-banner { background-color: #e6f4ea; border: 2px solid green; border-radius: 5px; padding: 15px; text-align: center; }
+        .success-banner h2 { color: green; text-align: center; border: none; margin: 5px; }
+        .total-row td { font-weight: bold; color: #152943; font-size: 18px; }
+        .right { text-align: right !important; }
+    </style>
+</head>
+<body>
+
+    <div class="store-name">
+        <h1>NEUSHOP Technology Store</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="new-products.html">New Products</a>
+        <a href="best-sellers.html">Best Sellers</a>
+        <a href="all-products.html">All Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <h1>Return and Refund Policy</h1>
+    <p class="intro">Not happy with your purchase? Returning it is easy.</p>
+
+    <div class="page-box">
+        <h2>Return Policy</h2>
+        <p>You can return most products within <b>14 days</b> after you receive them. To be accepted, a return must meet these conditions:</p>
+        <ul>
+            <li>The product is unused and in its original condition.</li>
+            <li>The original box, accessories and documents are included.</li>
+            <li>You have your order number or invoice.</li>
+        </ul>
+
+        <h2>Products That Cannot Be Returned</h2>
+        <ul>
+            <li>Products that are damaged by the customer.</li>
+            <li>Products with missing parts or a missing serial number.</li>
+            <li>Opened headphones where the hygiene seal was broken, unless they are faulty.</li>
+        </ul>
+
+        <h2>Faulty Products</h2>
+        <p>If your product does not work correctly, contact us and we will repair it, replace it or refund it. Products are covered by the official manufacturer warranty.</p>
+
+        <h2>How to Return a Product</h2>
+        <ol>
+            <li>Contact us through the <a href="contact.html">Contact page</a> and give your order number.</li>
+            <li>Pack the product in its original box with all accessories.</li>
+            <li>Send it to us or bring it to our store.</li>
+            <li>We check the product and approve your refund.</li>
+        </ol>
+
+        <h2>Refunds</h2>
+        <table>
+            <tr><th>Situation</th><th>What You Receive</th><th>Time</th></tr>
+            <tr><td>Change of mind (within 14 days)</td><td>Full product price refund</td><td>5-7 working days</td></tr>
+            <tr><td>Faulty or damaged product</td><td>Full refund, repair or replacement, including delivery cost</td><td>5-7 working days</td></tr>
+            <tr><td>Wrong product sent</td><td>Replacement or full refund</td><td>5-7 working days</td></tr>
+        </table>
+        <p>Refunds are made to the same payment method used for the order.</p>
+
+        <h2>Check If You Can Return</h2>
+        <p>Enter how many days ago you received your product.</p>
+        <div class="form-row">
+            <label for="days">Days since delivery</label>
+            <input type="text" id="days" placeholder="Example: 5">
+        </div>
+        <div class="form-row">
+            <label for="state">Product condition</label>
+            <select id="state">
+                <option value="new">Unused, in original box</option>
+                <option value="used">Used or box missing</option>
+                <option value="faulty">Faulty</option>
+            </select>
+        </div>
+        <button onclick="checkReturn()">Check</button>
+        <p id="return-result" class="msg"></p>
+
+        <p>More help is available on our <a href="faq.html">FAQ page</a>.</p>
+    </div>
+
+
+    <div class="footer">
+        <p><a href="about.html">About Us</a> | <a href="contact.html">Contact</a> | <a href="faq.html">Frequently Asked Questions</a> | <a href="shipping.html">Shipping and Delivery</a> | <a href="returns.html">Return and Refund Policy</a></p>
+        <p><a href="new-products.html">New Products</a> | <a href="best-sellers.html">Best Sellers</a> | <a href="register.html">Registration</a> | <a href="account.html">Account</a></p>
+        <p>NEUSHOP Technology Store - Student project / Demonstration only</p>
+        <a href="about.html#references">References</a>
+    </div>
+    <script>
+function checkReturn() {
+    let days = parseInt(document.getElementById("days").value);
+    let state = document.getElementById("state").value;
+    let result = document.getElementById("return-result");
+
+    if (isNaN(days) || days < 0) {
+        result.className = "msg msg-error";
+        result.innerHTML = "Please enter a valid number of days.";
+        return;
+    }
+
+    if (state == "faulty") {
+        result.className = "msg msg-ok";
+        result.innerHTML = "Your product is covered by warranty. Please contact us for a repair, replacement or refund.";
+    } else if (days <= 14 && state == "new") {
+        result.className = "msg msg-ok";
+        result.innerHTML = "Yes, you can return this product for a full refund.";
+    } else if (days > 14) {
+        result.className = "msg msg-error";
+        result.innerHTML = "Sorry, the 14-day return period has ended.";
+    } else {
+        result.className = "msg msg-error";
+        result.innerHTML = "Sorry, the product must be unused and in its original box.";
+    }
+}
+    </script>
+</body>
+</html>

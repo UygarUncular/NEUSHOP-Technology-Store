@@ -1,0 +1,275 @@
+/* =====================================================================
+   member4.css - NEUSHOP Technology Store
+   Styles for the pages written by Group Member 4:
+   login, register, account, forgot-password, order-history, checkout.
+
+   This file is loaded AFTER the shared style.css, so it never changes the
+   group's header, navigation or footer. Every class here starts with "m4-"
+   so it cannot clash with class names used on other members' pages.
+   ===================================================================== */
+
+/* The HTML "hidden" attribute must always win over display rules below
+   (for example the flex layout of the checkout page). */
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Page containers ---------- */
+.m4-container {
+    max-width: 560px;          /* narrow column for simple forms */
+    margin: 20px auto 40px;
+    padding: 0 15px;
+}
+
+.m4-container.m4-wide {
+    max-width: 960px;          /* wider layout for tables / checkout */
+}
+
+.m4-container h1,
+.m4-container h2 {
+    text-align: center;
+}
+
+/* ---------- Form card ---------- */
+.m4-card {
+    background: #ffffff;
+    border: 1px solid #d5d9de;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.m4-card h2 {
+    margin-top: 0;
+    font-size: 1.2em;
+    text-align: left;
+}
+
+/* ---------- Form fields ---------- */
+.m4-group {
+    margin-bottom: 14px;
+}
+
+.m4-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.m4-group input[type="text"],
+.m4-group input[type="email"],
+.m4-group input[type="password"],
+.m4-group input[type="tel"],
+.m4-group select,
+.m4-group textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #b8bec6;
+    border-radius: 4px;
+    font-size: 1em;
+    box-sizing: border-box;    /* keeps padding inside the 100% width */
+}
+
+.m4-group input:focus,
+.m4-group select:focus,
+.m4-group textarea:focus {
+    outline: 2px solid #ff9800;
+    border-color: #152943;
+}
+
+.m4-group input[readonly] {
+    background: #f0f2f4;
+    color: #555555;
+}
+
+.m4-hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.85em;
+    color: #666666;
+}
+
+/* Two fields side by side (collapses to one column on small screens) */
+.m4-row {
+    display: flex;
+    gap: 14px;
+}
+
+.m4-row .m4-group {
+    flex: 1;
+}
+
+/* Checkbox / radio lines */
+.m4-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.m4-check label {
+    margin: 0;
+    font-weight: normal;
+}
+
+/* ---------- Buttons ---------- */
+/* Colours match the group's style.css: navy #152943, orange hover #ff9800.
+   style.css gives every <button> "margin: 10px", so the margin is reset here;
+   otherwise full-width buttons would stick out of their box. */
+.m4-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    margin: 0 6px 6px 0;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 5px;
+    background: #152943;
+    color: #ffffff;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.m4-btn:hover {
+    background: #ff9800;
+}
+
+.m4-btn.m4-secondary {
+    background: #6b7480;
+}
+
+.m4-btn.m4-secondary:hover {
+    background: #ff9800;
+}
+
+.m4-btn.m4-full {
+    width: 100%;
+    margin-right: 0;
+}
+
+/* ---------- Feedback messages ---------- */
+.m4-message {
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+}
+
+.m4-message[hidden] {
+    display: none;             /* "hidden" must win over display rules */
+}
+
+.m4-error {
+    background: #fdecea;
+    border-color: #f5a9a1;
+    color: #8a1c10;
+}
+
+.m4-success {
+    background: #e8f6ec;
+    border-color: #9fd4ad;
+    color: #1d6b32;
+}
+
+.m4-info {
+    background: #eaf3fd;
+    border-color: #a8c9ee;
+    color: #1b4f8a;
+}
+
+/* ---------- Helper links under forms ---------- */
+.m4-links {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 0.95em;
+}
+
+/* ---------- Tables (order history) ---------- */
+.m4-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.m4-table th,
+.m4-table td {
+    padding: 10px;
+    border: 1px solid #d5d9de;
+    text-align: left;
+    vertical-align: top;
+}
+
+.m4-table th {
+    background: #152943;
+    color: #ffffff;
+}
+
+.m4-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #e8f6ec;
+    color: #1d6b32;
+    font-size: 0.85em;
+}
+
+/* ---------- Checkout layout ---------- */
+.m4-checkout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.m4-checkout-form {
+    flex: 2;
+    min-width: 0;
+}
+
+.m4-summary {
+    flex: 1;
+    min-width: 0;
+}
+
+.m4-summary ul {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+.m4-summary li {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e3e6ea;
+}
+
+.m4-total-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.m4-total-line.m4-grand {
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 2px solid #333333;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+    .m4-row,
+    .m4-checkout {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .m4-table {
+        font-size: 0.9em;
+    }
+}

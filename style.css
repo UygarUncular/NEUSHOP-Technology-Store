@@ -1,0 +1,274 @@
+
+body {
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+h1, h2 {
+    color: #333;
+    text-align: center;
+}
+p {
+    color: #555;
+    text-align: center;
+}
+.store-name, .footer {
+    background-color: #152943;
+    color: white;
+    padding: 16px;
+    text-align: center;
+}
+.store-name h1, .store-name p, .footer p, .footer a {
+    color: white;
+}
+nav {
+    background-color: #333;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+}
+nav a {
+    float: left;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+nav a:hover {
+    background-color: #ddd;
+    color: black;
+}
+.banner {
+    background-color: #e0e9f4;
+    padding: 30px;
+    text-align: center;
+}
+.card {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+    width: 17.5%;
+    margin: 1%;
+    display: inline-block;
+    border-radius: 5px;
+    background-color: white;
+    vertical-align: top;
+}
+.card:hover {
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+}
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 5px 5px 0 0;
+}
+.card-container {
+    padding: 2px 16px;
+    text-align: center;
+}
+button {
+    padding: 10px;
+    margin: 10px;
+}
+.card-container h4 a {
+    display: block;
+    background-color: #152943;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.card-container h4 a:hover {
+    background-color: #ff9800;
+    color: white;
+}
+.slideshow {
+    width: 100%;
+    height: auto;
+    position: relative;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+}
+
+.slideshow .prev, .slideshow .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 30px;
+    font-weight: bold;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    color: black;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.slideshow .prev:hover, .slideshow .next:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+}
+
+.slideshow .prev {
+    left: 0;
+}
+
+.slideshow .next {
+    right: 0;
+}
+
+.slideshow-indicators {
+    text-align: center;
+}
+
+.slideshow-indicators button {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    margin: 0 5px;
+    background-color: #bbb;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.slideshow-indicators button.active {
+    background-color: #555;
+}
+nav a.active {
+    background-color: #ff9800;
+    color: white;
+}
+.old-price {
+    color: gray;
+    text-decoration: line-through;
+}
+
+.new-price {
+    color: red;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.discount {
+    color: red;
+    font-weight: bold;
+}
+.new-label {
+    color: green;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.product-price {
+    color: #152943;
+    font-size: 24px;
+    font-weight: bold;
+}
+.best-label {
+    color: #ff9800;
+    font-weight: bold;
+    font-size: 18px;
+}
+#references {
+    background-color: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: left;
+}
+
+#references h2 {
+    color: #152943;
+}
+
+#references h3 {
+    color: #152943;
+}
+
+#references a {
+    color: #152943;
+}
+.search-area {
+    margin: 20px;
+    text-align: center;
+}
+
+.search-area button {
+    background-color: #152943;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.search-area button:hover {
+    background-color: #ff9800;
+}
+
+#search-message {
+    font-weight: bold;
+    color: #152943;
+}
+nav a[href="cart.html"] {
+    margin-left: auto;
+}
+.search-box {
+    text-align: right;
+    padding: 10px 20px;
+}
+
+.search-box input {
+    width: 200px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.search-box button {
+    background-color: #152943;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 0;
+    font-size: 15px;
+}
+
+.search-box button:hover {
+    background-color: #ff9800;
+}
+@media screen and (max-width: 1000px) {
+
+    nav a,
+    body.member3-page nav a {
+        padding: 14px 6px;
+        font-size: 13px;
+    }
+
+}
+
+@media screen and (max-width: 700px) {
+
+    nav,
+    body.member3-page nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav a[href="cart.html"] {
+        margin-left: 0;
+    }
+
+}

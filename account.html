@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Account - NEUSHOP Technology Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <!-- Styles and script for Group Member 4's pages -->
+    <link rel="stylesheet" type="text/css" href="member4.css">
+    <script src="script.js"></script>
+    <script src="member4.js" defer></script>
+</head>
+<body>
+
+    <div class="store-name">
+        <h1>NEUSHOP Technology Store</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="new-products.html">New Products</a>
+        <a href="best-sellers.html">Best Sellers</a>
+        <a href="all-products.html">All Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <div class="m4-container">
+        <h1>User Account</h1>
+
+        <!-- Shown only when nobody is logged in (member4.js toggles it) -->
+        <div id="accountNotice" class="m4-message m4-info" hidden>
+            You are not logged in. Please <a href="login.html">log in</a> or
+            <a href="register.html">create an account</a> to see this page.
+        </div>
+
+        <!-- Shown only for a logged-in user -->
+        <div id="accountContent">
+            <p id="accountGreeting" class="m4-links"></p>
+
+            <!-- Section 1: personal details -->
+            <div class="m4-card">
+                <h2>My Details</h2>
+                <div id="profileMessage" class="m4-message" hidden></div>
+
+                <form id="profileForm" novalidate>
+                    <div class="m4-group">
+                        <label for="accName">Full name</label>
+                        <input type="text" id="accName" name="name" autocomplete="name">
+                    </div>
+
+                    <div class="m4-group">
+                        <label for="accEmail">E-mail address</label>
+                        <input type="email" id="accEmail" name="email" readonly>
+                        <span class="m4-hint">The e-mail address cannot be changed.</span>
+                    </div>
+
+                    <div class="m4-group">
+                        <label for="accPhone">Phone number</label>
+                        <input type="tel" id="accPhone" name="phone" autocomplete="tel">
+                    </div>
+
+                    <div class="m4-group">
+                        <label for="accAddress">Delivery address</label>
+                        <textarea id="accAddress" name="address" rows="3" autocomplete="street-address"></textarea>
+                    </div>
+
+                    <button type="submit" class="m4-btn">Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Section 2: change password -->
+            <div class="m4-card">
+                <h2>Change Password</h2>
+                <div id="passwordMessage" class="m4-message" hidden></div>
+
+                <form id="passwordForm" novalidate>
+                    <div class="m4-group">
+                        <label for="accCurrent">Current password</label>
+                        <input type="password" id="accCurrent" name="current" autocomplete="current-password">
+                    </div>
+
+                    <div class="m4-row">
+                        <div class="m4-group">
+                            <label for="accNew">New password</label>
+                            <input type="password" id="accNew" name="new" autocomplete="new-password">
+                        </div>
+
+                        <div class="m4-group">
+                            <label for="accNewConfirm">Confirm new password</label>
+                            <input type="password" id="accNewConfirm" name="confirm" autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="m4-btn">Change Password</button>
+                </form>
+            </div>
+
+            <!-- Section 3: shortcuts -->
+            <div class="m4-card">
+                <h2>Quick Links</h2>
+                <a href="order-history.html" class="m4-btn">View Order History</a>
+                <button type="button" id="logoutBtn" class="m4-btn m4-secondary">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><a href="about.html">About Us</a> | <a href="contact.html">Contact</a> | <a href="faq.html">Frequently Asked Questions</a> | <a href="shipping.html">Shipping and Delivery</a> | <a href="returns.html">Return and Refund Policy</a></p>
+        <p><a href="new-products.html">New Products</a> | <a href="best-sellers.html">Best Sellers</a> | <a href="register.html">Registration</a> | <a href="account.html">Account</a></p>
+        <p>NEUSHOP Technology Store - Student project / Demonstration only</p>
+        <a href="about.html#references">References</a>
+    </div>
+</body>
+</html>

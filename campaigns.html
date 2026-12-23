@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campaigns - NEUSHOP Technology Store</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div class="store-name">
+        <h1>NEUSHOP Technology Store</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="campaigns.html" class="active">Campaigns</a>
+        <a href="new-products.html">New Products</a>
+        <a href="best-sellers.html">Best Sellers</a>
+        <a href="all-products.html">All Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <h1>Special Offers</h1>
+    <p>Discover our latest technology deals.</p>
+    <div class="card">
+    <img src="images/tv/tv-samsung.jpg" alt="Samsung TV">
+
+        <div class="card-container">
+            <h3>Samsung TV</h3>
+
+            <p class="old-price">€800</p>
+            <p class="new-price">€680</p>
+            <p class="discount" id="discount1"></p>
+
+            <h4><a href="televisions.html">View Products</a></h4>
+        </div>
+    </div>
+    <div class="card">
+        <img src="images/computer/computer-lenovo.jpg" alt="Lenovo Laptop">
+
+        <div class="card-container">
+            <h3>Lenovo Laptop</h3>
+
+            <p class="old-price">€900</p>
+            <p class="new-price">€750</p>
+            <p class="discount" id="discount2"></p>
+
+            <h4><a href="computers.html">View Products</a></h4>
+        </div>
+    </div>
+    <div class="card">
+        <img src="images/phone/phone-xiaomi.jpg" alt="Xiaomi Phone">
+
+        <div class="card-container">
+            <h3>Xiaomi Phone</h3>
+
+            <p class="old-price">€500</p>
+            <p class="new-price">€425</p>
+            <p class="discount" id="discount3"></p>
+
+            <h4><a href="phones.html">View Products</a></h4>
+        </div>
+    </div>
+    <div class="card">
+        <img src="images/console/console-ps5slim.jpg" alt="PlayStation 5 Slim">
+
+        <div class="card-container">
+            <h3>PlayStation 5 Slim</h3>
+
+            <p class="old-price">€600</p>
+            <p class="new-price">€510</p>
+            <p class="discount" id="discount4"></p>
+
+            <h4><a href="gaming.html">View Products</a></h4>
+        </div>
+    </div>
+    <div class="card">
+        <img src="images/headphones/headphones-jbl.jpg" alt="JBL Headphones">
+
+        <div class="card-container">
+            <h3>JBL Headphones</h3>
+
+            <p class="old-price">€150</p>
+            <p class="new-price">€120</p>
+            <p class="discount" id="discount5"></p>
+
+            <h4><a href="headphones.html">View Products</a></h4>
+        </div>
+    </div>
+    <div class="footer">
+        <p><a href="about.html">About Us</a> | <a href="contact.html">Contact</a> | <a href="faq.html">Frequently Asked Questions</a> | <a href="shipping.html">Shipping and Delivery</a> | <a href="returns.html">Return and Refund Policy</a></p>
+        <p><a href="new-products.html">New Products</a> | <a href="best-sellers.html">Best Sellers</a> | <a href="register.html">Registration</a> | <a href="account.html">Account</a></p>
+        <p>NEUSHOP Technology Store - Student project / Demonstration only</p>
+        <a href="about.html#references">References</a>
+    </div>
+    <script>
+    function calculateDiscount(oldPrice, newPrice, id) {
+        let discount = (oldPrice - newPrice) / oldPrice * 100;
+        discount = Math.floor(discount + 0.5);
+        document.getElementById(id).innerHTML = discount + "% OFF";
+    }
+
+    calculateDiscount(800, 680, "discount1");
+    calculateDiscount(900, 750, "discount2");
+    calculateDiscount(500, 425, "discount3");
+    calculateDiscount(600, 510, "discount4");
+    calculateDiscount(150, 120, "discount5");
+</script>
+</body>
+</html>

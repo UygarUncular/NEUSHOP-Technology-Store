@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frequently Asked Questions - NEUSHOP Technology Store</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="script.js"></script>
+    <style>
+        .page-box { background-color: white; margin: 20px auto; padding: 20px 30px; max-width: 900px; border-radius: 5px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); }
+        .page-box h2 { color: #152943; text-align: left; border-bottom: 3px solid #ff9800; padding-bottom: 6px; }
+        .page-box p, .page-box li { text-align: left; color: #555; line-height: 1.6; }
+        .page-box table { width: 100%; border-collapse: collapse; margin: 10px 0 20px 0; }
+        .page-box th { background-color: #152943; color: white; padding: 10px; text-align: left; }
+        .page-box td { padding: 10px; border-bottom: 1px solid #ddd; color: #555; }
+        .page-box tr:nth-child(even) td { background-color: #f6f8fb; }
+        .intro { text-align: center !important; font-size: 18px; }
+        .note { background-color: #e0e9f4; border-left: 5px solid #152943; padding: 10px 15px; border-radius: 5px; }
+        .form-row { margin: 12px 0; }
+        .form-row label { display: block; font-weight: bold; color: #152943; margin-bottom: 4px; }
+        .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 10px; border: 1px solid #aaa; border-radius: 5px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 15px; }
+        .page-box button, .btn { background-color: #152943; color: white; border: none; border-radius: 5px; padding: 12px 25px; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; margin: 10px 5px 10px 0; }
+        .page-box button:hover, .btn:hover { background-color: #ff9800; }
+        .msg { font-weight: bold; }
+        .msg-ok { color: green; }
+        .msg-error { color: red; }
+        .values .card { width: 21%; }
+        .values .card h3 { color: #152943; }
+        .faq-question { background-color: #e0e9f4; color: #152943; font-weight: bold; padding: 12px 15px; margin-top: 8px; border-radius: 5px; cursor: pointer; text-align: left; }
+        .faq-question:hover { background-color: #ff9800; color: white; }
+        .faq-answer { display: none; padding: 5px 15px 10px 15px; border-left: 4px solid #ff9800; }
+        .success-banner { background-color: #e6f4ea; border: 2px solid green; border-radius: 5px; padding: 15px; text-align: center; }
+        .success-banner h2 { color: green; text-align: center; border: none; margin: 5px; }
+        .total-row td { font-weight: bold; color: #152943; font-size: 18px; }
+        .right { text-align: right !important; }
+    </style>
+</head>
+<body>
+
+    <div class="store-name">
+        <h1>NEUSHOP Technology Store</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="new-products.html">New Products</a>
+        <a href="best-sellers.html">Best Sellers</a>
+        <a href="all-products.html">All Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <h1>Frequently Asked Questions</h1>
+    <p class="intro">Find quick answers to the most common questions.</p>
+
+    <div class="page-box">
+        <div style="text-align:center;">
+            <button onclick="setAll('block')">Open All</button>
+            <button onclick="setAll('none')">Close All</button>
+        </div>
+
+        <h2>Ordering</h2>
+        <div class="faq-question" onclick="toggleAnswer(0)">+ How do I place an order?</div>
+        <div class="faq-answer"><p>Browse our products, add the items you want to your <a href="cart.html">cart</a>, then go to checkout and enter your delivery details. After you finish, you will see an order confirmation page.</p></div>
+        <div class="faq-question" onclick="toggleAnswer(1)">+ Do I need an account to buy?</div>
+        <div class="faq-answer"><p>An account makes shopping easier because you can see your order history and save your details. You can create one on the <a href="register.html">Registration page</a>.</p></div>
+        <div class="faq-question" onclick="toggleAnswer(2)">+ Are the prices final?</div>
+        <div class="faq-answer"><p>All prices are shown in euros (&euro;). Please note that prices on this student website are illustrative.</p></div>
+
+        <h2>Shipping</h2>
+        <div class="faq-question" onclick="toggleAnswer(3)">+ How long does delivery take?</div>
+        <div class="faq-answer"><p>Standard delivery takes 2-4 working days. See the <a href="shipping.html">Shipping and Delivery</a> page for all options and costs.</p></div>
+        <div class="faq-question" onclick="toggleAnswer(4)">+ Is delivery free?</div>
+        <div class="faq-answer"><p>Yes, orders of &euro;500 or more have free standard delivery.</p></div>
+
+        <h2>Returns and Refunds</h2>
+        <div class="faq-question" onclick="toggleAnswer(5)">+ Can I return a product?</div>
+        <div class="faq-answer"><p>Yes. You can return most products within 14 days if they are unused and in the original box. Read the full <a href="returns.html">Return and Refund Policy</a>.</p></div>
+        <div class="faq-question" onclick="toggleAnswer(6)">+ When will I get my refund?</div>
+        <div class="faq-answer"><p>Refunds are made within 5-7 working days after we receive and check the returned product.</p></div>
+
+        <h2>Products and Support</h2>
+        <div class="faq-question" onclick="toggleAnswer(7)">+ Do the products have a warranty?</div>
+        <div class="faq-answer"><p>Yes, all products come with the official manufacturer warranty.</p></div>
+        <div class="faq-question" onclick="toggleAnswer(8)">+ How can I contact you?</div>
+        <div class="faq-answer"><p>Use the form on the <a href="contact.html">Contact page</a>, or call us during working hours.</p></div>
+
+        <p class="note">Did not find your answer? Please <a href="contact.html">contact us</a>.</p>
+    </div>
+
+
+    <div class="footer">
+        <p><a href="about.html">About Us</a> | <a href="contact.html">Contact</a> | <a href="faq.html">Frequently Asked Questions</a> | <a href="shipping.html">Shipping and Delivery</a> | <a href="returns.html">Return and Refund Policy</a></p>
+        <p><a href="new-products.html">New Products</a> | <a href="best-sellers.html">Best Sellers</a> | <a href="register.html">Registration</a> | <a href="account.html">Account</a></p>
+        <p>NEUSHOP Technology Store - Student project / Demonstration only</p>
+        <a href="about.html#references">References</a>
+    </div>
+    <script>
+function toggleAnswer(number) {
+    let questions = document.getElementsByClassName("faq-question");
+    let answers = document.getElementsByClassName("faq-answer");
+
+    if (answers[number].style.display == "block") {
+        answers[number].style.display = "none";
+        questions[number].innerHTML = questions[number].innerHTML.replace("- ", "+ ");
+    } else {
+        answers[number].style.display = "block";
+        questions[number].innerHTML = questions[number].innerHTML.replace("+ ", "- ");
+    }
+}
+
+function setAll(state) {
+    let questions = document.getElementsByClassName("faq-question");
+    let answers = document.getElementsByClassName("faq-answer");
+
+    for (let i = 0; i < answers.length; i++) {
+        answers[i].style.display = state;
+        if (state == "block") {
+            questions[i].innerHTML = questions[i].innerHTML.replace("+ ", "- ");
+        } else {
+            questions[i].innerHTML = questions[i].innerHTML.replace("- ", "+ ");
+        }
+    }
+}
+    </script>
+</body>
+</html>

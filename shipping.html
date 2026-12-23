@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shipping and Delivery - NEUSHOP Technology Store</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="script.js"></script>
+    <style>
+        .page-box { background-color: white; margin: 20px auto; padding: 20px 30px; max-width: 900px; border-radius: 5px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); }
+        .page-box h2 { color: #152943; text-align: left; border-bottom: 3px solid #ff9800; padding-bottom: 6px; }
+        .page-box p, .page-box li { text-align: left; color: #555; line-height: 1.6; }
+        .page-box table { width: 100%; border-collapse: collapse; margin: 10px 0 20px 0; }
+        .page-box th { background-color: #152943; color: white; padding: 10px; text-align: left; }
+        .page-box td { padding: 10px; border-bottom: 1px solid #ddd; color: #555; }
+        .page-box tr:nth-child(even) td { background-color: #f6f8fb; }
+        .intro { text-align: center !important; font-size: 18px; }
+        .note { background-color: #e0e9f4; border-left: 5px solid #152943; padding: 10px 15px; border-radius: 5px; }
+        .form-row { margin: 12px 0; }
+        .form-row label { display: block; font-weight: bold; color: #152943; margin-bottom: 4px; }
+        .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 10px; border: 1px solid #aaa; border-radius: 5px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 15px; }
+        .page-box button, .btn { background-color: #152943; color: white; border: none; border-radius: 5px; padding: 12px 25px; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; margin: 10px 5px 10px 0; }
+        .page-box button:hover, .btn:hover { background-color: #ff9800; }
+        .msg { font-weight: bold; }
+        .msg-ok { color: green; }
+        .msg-error { color: red; }
+        .values .card { width: 21%; }
+        .values .card h3 { color: #152943; }
+        .faq-question { background-color: #e0e9f4; color: #152943; font-weight: bold; padding: 12px 15px; margin-top: 8px; border-radius: 5px; cursor: pointer; text-align: left; }
+        .faq-question:hover { background-color: #ff9800; color: white; }
+        .faq-answer { display: none; padding: 5px 15px 10px 15px; border-left: 4px solid #ff9800; }
+        .success-banner { background-color: #e6f4ea; border: 2px solid green; border-radius: 5px; padding: 15px; text-align: center; }
+        .success-banner h2 { color: green; text-align: center; border: none; margin: 5px; }
+        .total-row td { font-weight: bold; color: #152943; font-size: 18px; }
+        .right { text-align: right !important; }
+    </style>
+</head>
+<body>
+
+    <div class="store-name">
+        <h1>NEUSHOP Technology Store</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="new-products.html">New Products</a>
+        <a href="best-sellers.html">Best Sellers</a>
+        <a href="all-products.html">All Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+    <h1>Shipping and Delivery</h1>
+    <p class="intro">Fast and reliable delivery across Northern Cyprus.</p>
+
+    <div class="page-box">
+        <h2>Delivery Options</h2>
+        <table>
+            <tr><th>Option</th><th>Delivery Time</th><th>Cost</th></tr>
+            <tr><td>Standard Delivery</td><td>2-4 working days</td><td>&euro;10 (free for orders of &euro;500 or more)</td></tr>
+            <tr><td>Express Delivery</td><td>1 working day</td><td>&euro;20</td></tr>
+            <tr><td>Store Pickup</td><td>Ready in 1 working day</td><td>Free</td></tr>
+        </table>
+        <p class="note">Orders placed before 14:00 on a working day are prepared on the same day.</p>
+
+        <h2>Delivery Areas</h2>
+        <p>We deliver to the main cities of Northern Cyprus:</p>
+        <ul>
+            <li>Nicosia (Lefkosa)</li>
+            <li>Kyrenia (Girne)</li>
+            <li>Famagusta (Gazimagusa)</li>
+            <li>Morphou (Guzelyurt)</li>
+            <li>Iskele</li>
+            <li>Lefke</li>
+        </ul>
+
+        <h2>How Delivery Works</h2>
+        <ol>
+            <li>You place your order and receive an order confirmation.</li>
+            <li>We check and pack your products carefully.</li>
+            <li>The courier takes your package and delivers it to your address.</li>
+            <li>You check the package and sign for it when you receive it.</li>
+        </ol>
+
+        <h2>Delivery Cost Calculator</h2>
+        <p>Enter your order total to see your delivery cost.</p>
+        <div class="form-row">
+            <label for="order-total">Order total (&euro;)</label>
+            <input type="text" id="order-total" placeholder="Example: 450">
+        </div>
+        <div class="form-row">
+            <label for="delivery-type">Delivery type</label>
+            <select id="delivery-type">
+                <option value="standard">Standard Delivery</option>
+                <option value="express">Express Delivery</option>
+                <option value="pickup">Store Pickup</option>
+            </select>
+        </div>
+        <button onclick="calculateDelivery()">Calculate</button>
+        <p id="delivery-result" class="msg"></p>
+
+        <h2>Important Notes</h2>
+        <ul>
+            <li>Please check your package when it arrives. Tell us within 48 hours if it is damaged.</li>
+            <li>Large products such as televisions may need a longer delivery time.</li>
+            <li>Someone must be at the delivery address to receive the package.</li>
+        </ul>
+        <p>Questions about your delivery? Visit our <a href="faq.html">FAQ</a> or <a href="contact.html">contact us</a>.</p>
+    </div>
+
+
+    <div class="footer">
+        <p><a href="about.html">About Us</a> | <a href="contact.html">Contact</a> | <a href="faq.html">Frequently Asked Questions</a> | <a href="shipping.html">Shipping and Delivery</a> | <a href="returns.html">Return and Refund Policy</a></p>
+        <p><a href="new-products.html">New Products</a> | <a href="best-sellers.html">Best Sellers</a> | <a href="register.html">Registration</a> | <a href="account.html">Account</a></p>
+        <p>NEUSHOP Technology Store - Student project / Demonstration only</p>
+        <a href="about.html#references">References</a>
+    </div>
+    <script>
+function calculateDelivery() {
+    let total = parseFloat(document.getElementById("order-total").value);
+    let type = document.getElementById("delivery-type").value;
+    let result = document.getElementById("delivery-result");
+    let cost = 0;
+
+    if (isNaN(total) || total <= 0) {
+        result.className = "msg msg-error";
+        result.innerHTML = "Please enter a valid order total.";
+        return;
+    }
+
+    if (type == "standard") {
+        if (total >= 500) {
+            cost = 0;
+        } else {
+            cost = 10;
+        }
+    } else if (type == "express") {
+        cost = 20;
+    } else {
+        cost = 0;
+    }
+
+    result.className = "msg msg-ok";
+    if (cost == 0) {
+        result.innerHTML = "Delivery cost: FREE. Your total: &euro;" + total.toFixed(2);
+    } else {
+        result.innerHTML = "Delivery cost: &euro;" + cost + ". Your total: &euro;" + (total + cost).toFixed(2);
+    }
+}
+    </script>
+</body>
+</html>

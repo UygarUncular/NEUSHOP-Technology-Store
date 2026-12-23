@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration - NEUSHOP Technology Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <!-- Styles and script for Group Member 4's pages -->
+    <link rel="stylesheet" type="text/css" href="member4.css">
+    <script src="script.js"></script>
+    <script src="member4.js" defer></script>
+</head>
+<body>
+
+    <div class="store-name">
+        <h1>NEUSHOP Technology Store</h1>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="categories.html">Categories</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="new-products.html">New Products</a>
+        <a href="best-sellers.html">Best Sellers</a>
+        <a href="all-products.html">All Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <!-- ===== Main content: registration form ===== -->
+    <div class="m4-container">
+        <h1>Registration</h1>
+
+        <div class="m4-card">
+            <div id="registerMessage" class="m4-message" hidden></div>
+
+            <form id="registerForm" novalidate>
+                <div class="m4-group">
+                    <label for="regName">Full name</label>
+                    <input type="text" id="regName" name="name" autocomplete="name">
+                </div>
+
+                <div class="m4-group">
+                    <label for="regEmail">E-mail address</label>
+                    <input type="email" id="regEmail" name="email" autocomplete="email" placeholder="name@example.com">
+                </div>
+
+                <div class="m4-group">
+                    <label for="regPhone">Phone number (optional)</label>
+                    <input type="tel" id="regPhone" name="phone" autocomplete="tel">
+                </div>
+
+                <div class="m4-row">
+                    <div class="m4-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" name="password" autocomplete="new-password">
+                        <span class="m4-hint">At least 8 characters, with a letter and a number.</span>
+                    </div>
+
+                    <div class="m4-group">
+                        <label for="regConfirm">Confirm password</label>
+                        <input type="password" id="regConfirm" name="confirm" autocomplete="new-password">
+                    </div>
+                </div>
+
+                <div class="m4-check">
+                    <input type="checkbox" id="regTerms" name="terms">
+                    <label for="regTerms">I accept the terms and the return and refund policy.</label>
+                </div>
+
+                <button type="submit" class="m4-btn m4-full">Create Account</button>
+            </form>
+
+            <p class="m4-links">
+                Already registered? <a href="login.html">Log in</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><a href="about.html">About Us</a> | <a href="contact.html">Contact</a> | <a href="faq.html">Frequently Asked Questions</a> | <a href="shipping.html">Shipping and Delivery</a> | <a href="returns.html">Return and Refund Policy</a></p>
+        <p><a href="new-products.html">New Products</a> | <a href="best-sellers.html">Best Sellers</a> | <a href="register.html">Registration</a> | <a href="account.html">Account</a></p>
+        <p>NEUSHOP Technology Store - Student project / Demonstration only</p>
+        <a href="about.html#references">References</a>
+    </div>
+</body>
+</html>
