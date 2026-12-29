@@ -176,6 +176,48 @@ nav a.active {
     font-weight: bold;
     font-size: 18px;
 }
+.featured-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 20px;
+    margin: 24px auto 32px;
+    max-width: 1200px;
+    padding: 0 16px;
+}
+.featured-category {
+    display: flex;
+    flex-direction: column;
+}
+.featured-category h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+.featured-categories .card {
+    width: auto;
+    margin: 0;
+}
+.featured-category .card {
+    flex: 1;
+}
+.home-preview {
+    margin: 40px auto;
+    max-width: 900px;
+}
+.home-preview .featured-categories {
+    margin-bottom: 16px;
+}
+.home-preview-link {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 5px;
+    background-color: #152943;
+    color: white;
+    text-decoration: none;
+}
+.home-preview-link:hover,
+.home-preview-link:focus-visible {
+    text-decoration: underline;
+}
 #references {
     background-color: white;
     margin: 20px;
