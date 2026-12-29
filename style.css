@@ -184,6 +184,26 @@ nav a.active {
     max-width: 1200px;
     padding: 0 16px;
 }
+.product-sort {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 16px;
+    color: #152943;
+}
+.product-sort select {
+    padding: 8px 12px;
+    border: 1px solid #8794a4;
+    border-radius: 5px;
+    background: white;
+    color: inherit;
+    font: inherit;
+}
+h2.catalog-heading-sorted {
+    display: none !important;
+}
 .featured-category {
     display: flex;
     flex-direction: column;

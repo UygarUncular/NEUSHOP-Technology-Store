@@ -1,3 +1,62 @@
+function sortProductList(products, order) {
+    const compare = {
+        "name": (a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
+        "name-desc": (a, b) => b.name.localeCompare(a.name, "en", { sensitivity: "base" }),
+        "price-low": (a, b) => a.price - b.price,
+        "price-high": (a, b) => b.price - a.price
+    };
+
+    return order ? [...products].sort(compare[order]) : products;
+}
+
+let originalCatalogCards;
+
+document.addEventListener("DOMContentLoaded", function () {
+    const featured = document.querySelector("body > .featured-categories");
+    const cards = [...document.querySelectorAll("body > .card, body > .featured-categories .card")]
+        .filter(card => card.querySelector(".product-price, .new-price"));
+    if (!cards.length) return;
+
+    const catalogHeadings = document.getElementById("search-message")
+        ? [...document.querySelectorAll("body > h2")]
+        : [];
+    if (catalogHeadings.length) originalCatalogCards = cards;
+
+    const products = cards.map(card => {
+        const node = featured ? card.closest(".featured-category") : card;
+        const position = document.createComment("product position");
+        node.before(position);
+        return {
+            node,
+            position,
+            name: card.querySelector("h3").textContent.trim(),
+            price: Number(card.querySelector(".new-price, .product-price").textContent.replace("€", "").trim())
+        };
+    });
+
+    const control = document.createElement("div");
+    control.className = "product-sort";
+    control.innerHTML = `
+        <label for="catalog-sort">Sort by</label>
+        <select id="catalog-sort">
+            <option value="">Featured</option>
+            <option value="name">Name, A to Z</option>
+            <option value="name-desc">Name, Z to A</option>
+            <option value="price-low">Price, low to high</option>
+            <option value="price-high">Price, high to low</option>
+        </select>`;
+    const firstItem = featured || catalogHeadings[0] || products[0].position;
+    firstItem.before(control);
+
+    const select = control.querySelector("select");
+    select.addEventListener("change", function () {
+        catalogHeadings.forEach(heading => heading.classList.toggle("catalog-heading-sorted", Boolean(select.value)));
+        sortProductList(products, select.value).forEach((product, index) => {
+            products[index].position.after(product.node);
+        });
+    });
+});
+
 function searchProducts(search) {
     if (search == undefined) {
     search = prompt("Enter a product name or brand:");
@@ -53,7 +112,7 @@ function showAllProducts() {
     document.getElementById("search-message").innerHTML = "";
 }
 function filterCategory(start, end, category) {
-    let cards = document.getElementsByClassName("card");
+    let cards = originalCatalogCards || document.getElementsByClassName("card");
     let headings = document.getElementsByTagName("h2");
     let count = 0;
 
